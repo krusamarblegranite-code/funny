@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can you be my lover??</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: white;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    h1 {
+      color: #d62828;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 240px;
+      max-width: 80vw;
+      border-radius: 12px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #1d4ed8;
+      color: white;
+    }
+
+    #yes:hover {
+      background-color: #f4a3b8;
+      transform: scale(1.05);
+    }
+
+    #no {
+      background-color: red;
+      color: white;
+      z-index: 500;
+      transition: left 0.15s ease, top 0.15s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="box">
+
+      <div class="content-wrapper">
+        <h1>Can you be my lover?? ❤️</h1>
+
+        <img
+          src="https://i.pinimg.com/originals/86/f8/f5/86f8f565b386c7c903b92864f6409609.gif"
+          alt="Cute cat gif"
+        >
+      </div>
+
+      <div class="button-group">
+        <button id="no" type="button">No</button>
+        <button id="yes" type="button">Yes</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const btnNo = document.getElementById("no");
+    const btnYes = document.getElementById("yes");
+
+    function moveNoButton() {
+      const padding = 20;
+
+      const btnWidth = btnNo.offsetWidth;
+      const btnHeight = btnNo.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const yesRect = btnYes.getBoundingClientRect();
+
+      let randomX, randomY;
+      let safe = false;
+
+      for (let i = 0; i < 100; i++) {
+        randomX = Math.random() * (maxX - padding) + padding;
+        randomY = Math.random() * (maxY - padding) + padding;
+
+        const candidate = {
+          left: randomX,
+          right: randomX + btnWidth,
+          top: randomY,
+          bottom: randomY + btnHeight
+        };
+
+        const overlap =
+          candidate.left < yesRect.right + 25 &&
+          candidate.right > yesRect.left - 25 &&
+          candidate.top < yesRect.bottom + 25 &&
+          candidate.bottom > yesRect.top - 25;
+
+        if (!overlap) {
+          safe = true;
+          break;
+        }
+      }
+
+      if (safe) {
+        btnNo.style.position = "fixed";
+        btnNo.style.left = `${randomX}px`;
+        btnNo.style.top = `${randomY}px`;
+      }
+    }
+
+    // Run away when the mouse touches No
+    btnNo.addEventListener("mouseenter", moveNoButton);
+
+    // Also run away when someone tries clicking it
+    btnNo.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Yes button
+    btnYes.addEventListener("click", function() {
+      window.location.href = "page2.html";
+    });
+  </script>
+</body>
+</html>
